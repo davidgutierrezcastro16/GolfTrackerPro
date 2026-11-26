@@ -1,0 +1,20 @@
+﻿# Java y Maven
+**/target/
+*.class
+*.log
+# Node.js y React
+**/node_modules/
+**/dist/
+**/.vite/
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+# Editores
+.vscode/
+.idea/
+# Windows y macOS
+Thumbs.db
+.DS_Store
