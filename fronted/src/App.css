@@ -1,121 +1,132 @@
-#root {
-  min-height: 100vh;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #123b2a, #2f6b4f);
-}
-
 .app {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 30px;
+  background: #f4f7f4;
 }
 
 .card {
   width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 45px 40px;
+  max-width: 1000px;
+  background: #ffffff;
+  padding: 40px;
   border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 35px rgba(20, 50, 35, 0.08);
 }
 
 .logo {
-  font-size: 60px;
-  margin-bottom: 10px;
+  font-size: 48px;
+  margin-bottom: 12px;
 }
 
 h1 {
-  margin: 0 0 10px;
-  font-size: 34px;
-  color: #123b2a;
+  margin: 0 0 12px;
+  font-size: 32px;
+  color: #16452e;
+}
+
+h2 {
+  margin: 30px 0 18px;
+  color: #16452e;
+  font-size: 22px;
 }
 
 p {
-  margin: 0 0 30px;
-  color: #666;
-  font-size: 16px;
+  margin: 0 0 18px;
+  color: #718078;
+  font-size: 15px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
+  max-width: 550px;
 }
 
 input {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid #ddd;
+  border: 1px solid #dce5df;
   border-radius: 10px;
   font-size: 15px;
   outline: none;
+  background: #fbfdfb;
 }
 
 input:focus {
-  border-color: #2f6b4f;
+  border-color: #28764c;
+  box-shadow: 0 0 0 3px rgba(40, 118, 76, 0.1);
 }
 
 button {
   border: none;
-  padding: 14px;
+  padding: 13px 20px;
   border-radius: 10px;
-  background: #123b2a;
+  background: #17613c;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 5px;
+  transition: background 0.2s ease;
 }
 
 button:hover {
-  background: #1d573d;
+  background: #10492d;
 }
 
 .players {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
 }
 
 .player-card {
-  background: #f8faf9;
-  border: 1px solid #e0e8e3;
+  background: #f8fbf8;
+  border: 1px solid #e1ebe4;
   border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 15px;
+  padding: 22px;
   text-align: left;
 }
 
 .player-card h3 {
-  margin: 0 0 8px;
-  color: #123b2a;
-  font-size: 20px;
+  margin: 0 0 12px;
+  color: #16452e;
+  font-size: 19px;
 }
 
 .player-card p {
-  margin: 5px 0;
-  color: #666;
+  margin: 7px 0;
+  color: #718078;
   font-size: 14px;
 }
 
-form button {
-  margin-bottom: 5px;
+.player-card button {
+  margin: 12px 6px 0 0;
 }
 
 form button[type="button"] {
-  background: #777;
+  background: #718078;
 }
 
 form button[type="button"]:hover {
-  background: #555;
+  background: #536159;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 14px;
+  }
+
+  .card {
+    padding: 24px 18px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
 }

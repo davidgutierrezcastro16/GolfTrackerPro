@@ -37,32 +37,34 @@ public class SecurityConfig {
 
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                // Rutas públicas
                 .requestMatchers(
                     "/v3/api-docs/**",
                     "/v3/api-docs.yaml",
                     "/swagger-ui/**",
-                    "/swagger-ui.html"
+                    "/swagger-ui.html",
+                    "/api/auth/**",
+                    "/api/usuarios",
+                    "/api/health"
                 ).permitAll()
 
-                .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers("/api/usuarios").permitAll()
-
-                // Consultar jugadores: todos los roles
+                // Consultar jugadores
                 .requestMatchers(HttpMethod.GET, "/api/jugadores/**")
                     .hasAnyRole("ADMIN", "PROFESOR", "ALUMNO")
 
-                // Crear jugadores: ADMIN y PROFESOR
+                // Crear jugadores
                 .requestMatchers(HttpMethod.POST, "/api/jugadores/**")
                     .hasAnyRole("ADMIN", "PROFESOR")
 
-                // Modificar jugadores: ADMIN y PROFESOR
+                // Modificar jugadores
                 .requestMatchers(HttpMethod.PUT, "/api/jugadores/**")
                     .hasAnyRole("ADMIN", "PROFESOR")
 
-                // Eliminar jugadores: solamente ADMIN
+                // Eliminar jugadores
                 .requestMatchers(HttpMethod.DELETE, "/api/jugadores/**")
                     .hasRole("ADMIN")
 
+                // Cualquier otra ruta requiere autenticación
                 .anyRequest().authenticated()
             )
 
